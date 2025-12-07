@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Visit Hyderabad Design System
+   Inspired by visiticeland.com - warm, rich Indian heritage palette
+   All colors in HSL format
+*/
+
+@layer base {
+  :root {
+    /* Brand Colors - Rich Hyderabadi Heritage */
+    --brand-primary: 25 85% 50%;
+    /* Warm saffron orange */
+    --brand-secondary: 45 90% 55%;
+    /* Royal gold */
+    --brand-accent: 350 70% 45%;
+    /* Deep rose/ruby */
+    --brand-dark: 20 30% 12%;
+    /* Rich dark brown-black */
+
+    /* Background & Surface */
+    --background: 40 30% 98%;
+    --foreground: 20 30% 12%;
+
+    --card: 40 30% 98%;
+    --card-foreground: 20 30% 12%;
+
+    --popover: 40 30% 98%;
+    --popover-foreground: 20 30% 12%;
+
+    /* Primary - Saffron Orange */
+    --primary: 25 85% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Muted warm tone */
+    --secondary: 35 25% 92%;
+    --secondary-foreground: 20 30% 12%;
+
+    /* Muted */
+    --muted: 35 20% 90%;
+    --muted-foreground: 20 15% 45%;
+
+    /* Accent - Gold */
+    --accent: 45 90% 55%;
+    --accent-foreground: 20 30% 12%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 20% 85%;
+    --input: 35 20% 85%;
+    --ring: 25 85% 50%;
+
+    --radius: 0.5rem;
+
+    /* Typography Scale - matching visiticeland */
+    --fs-hero: clamp(3rem, 8vw, 7rem);
+    --fs-h1: clamp(2.5rem, 5vw, 4rem);
+    --fs-h2: clamp(1.75rem, 3vw, 2.5rem);
+    --fs-h3: clamp(1.25rem, 2vw, 1.75rem);
+    --fs-h4: 1.25rem;
+    --fs-body: 1rem;
+    --fs-small: 0.875rem;
+    --fs-caption: 0.75rem;
+
+    /* Line Heights */
+    --lh-tight: 1.05;
+    --lh-snug: 1.15;
+    --lh-normal: 1.5;
+    --lh-relaxed: 1.75;
+
+    /* Letter Spacing */
+    --ls-tight: -0.02em;
+    --ls-normal: 0;
+    --ls-wide: 0.05em;
+    --ls-wider: 0.1em;
+
+    /* Transitions - matching visiticeland timings */
+    --duration-fast: 150ms;
+    --duration-normal: 300ms;
+    --duration-slow: 600ms;
+    --duration-hero: 800ms;
+    --ease-smooth: cubic-bezier(0.22, 0.9, 0.31, 1);
+    --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px hsl(20 30% 12% / 0.08);
+    --shadow-md: 0 8px 24px hsl(20 30% 12% / 0.12);
+    --shadow-lg: 0 16px 48px hsl(20 30% 12% / 0.16);
+    --shadow-card-hover: 0 20px 60px hsl(20 30% 12% / 0.2);
+
+    /* Sidebar */
+    --sidebar-background: 35 25% 96%;
+    --sidebar-foreground: 20 30% 20%;
+    --sidebar-primary: 25 85% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 35 20% 92%;
+    --sidebar-accent-foreground: 20 30% 12%;
+    --sidebar-border: 35 20% 88%;
+    --sidebar-ring: 25 85% 50%;
+  }
+
+  .dark {
+    --background: 20 30% 8%;
+    --foreground: 40 20% 95%;
+
+    --card: 20 25% 12%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 20 25% 12%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 25 85% 55%;
+    --primary-foreground: 20 30% 8%;
+
+    --secondary: 20 20% 18%;
+    --secondary-foreground: 40 20% 95%;
+
+    --muted: 20 20% 18%;
+    --muted-foreground: 35 15% 60%;
+
+    --accent: 45 85% 55%;
+    --accent-foreground: 20 30% 8%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 20 20% 22%;
+    --input: 20 20% 22%;
+    --ring: 25 85% 55%;
+
+    --sidebar-background: 20 25% 10%;
+    --sidebar-foreground: 40 20% 90%;
+    --sidebar-primary: 25 85% 55%;
+    --sidebar-primary-foreground: 20 30% 8%;
+    --sidebar-accent: 20 20% 15%;
+    --sidebar-accent-foreground: 40 20% 95%;
+    --sidebar-border: 20 20% 18%;
+    --sidebar-ring: 25 85% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Playfair Display', Georgia, serif;
+    letter-spacing: var(--ls-tight);
+  }
+}
+
+@layer components {
+
+  /* Hero Typography */
+  .text-hero {
+    font-size: var(--fs-hero);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--ls-tight);
+    font-weight: 700;
+  }
+
+  /* Navigation Link Underline Animation */
+  .nav-link {
+    @apply relative inline-block;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-0.5 bg-current origin-bottom-right;
+    transform: scaleX(0);
+    transition: transform var(--duration-normal) var(--ease-smooth);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom-left;
+  }
+
+  /* Card Hover Effect */
+  .card-hover {
+    transition: transform var(--duration-normal) var(--ease-smooth),
+      box-shadow var(--duration-normal) var(--ease-smooth);
+  }
+
+  .card-hover:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  /* Image Overlay Gradient */
+  .image-overlay {
+    @apply relative overflow-hidden;
+  }
+
+  .image-overlay::after {
+    content: '';
+    @apply absolute inset-0 pointer-events-none;
+    background: linear-gradient(to bottom,
+        transparent 0%,
+        transparent 50%,
+        hsl(var(--brand-dark) / 0.7) 100%);
+  }
+
+  /* Hero Overlay */
+  .hero-overlay {
+    background: linear-gradient(135deg,
+        hsl(var(--brand-dark) / 0.4) 0%,
+        hsl(var(--brand-dark) / 0.2) 50%,
+        transparent 100%);
+  }
+
+  /* Glass Effect */
+  .glass {
+    @apply backdrop-blur-md;
+    background: hsl(var(--background) / 0.8);
+  }
+
+  /* Section Container */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Featured Card */
+  .featured-card {
+    @apply relative overflow-hidden rounded-lg;
+    aspect-ratio: 1 / 1;
+  }
+
+  .featured-card img {
+    @apply absolute inset-0 w-full h-full object-cover;
+    transition: transform var(--duration-slow) var(--ease-smooth);
+  }
+
+  .featured-card:hover img {
+    transform: scale(1.05);
+  }
+
+  /* Article Card */
+  .article-card {
+    @apply relative overflow-hidden rounded-lg;
+    aspect-ratio: 17 / 10;
+  }
+
+  .article-card img {
+    @apply absolute inset-0 w-full h-full object-cover;
+    transition: transform var(--duration-slow) var(--ease-smooth);
+  }
+
+  .article-card:hover img {
+    transform: scale(1.05);
+  }
+
+  /* Button Variants */
+  .btn-hero {
+    @apply inline-flex items-center gap-3 px-6 py-4 font-medium;
+    background: hsl(var(--brand-dark));
+    color: hsl(var(--background));
+    transition: all var(--duration-normal) var(--ease-smooth);
+  }
+
+  .btn-hero:hover {
+    background: hsl(var(--brand-dark) / 0.9);
+    transform: translateY(-2px);
+  }
+
+  .btn-hero svg {
+    transition: transform var(--duration-normal) var(--ease-smooth);
+  }
+
+  .btn-hero:hover svg {
+    transform: translateX(4px);
+  }
+
+  /* Text gradient */
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer utilities {
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Custom scrollbar */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Floating dock spacing */
+  .pb-dock {
+    padding-bottom: 7rem;
+  }
+}
